@@ -1,4 +1,4 @@
-# Desde imagenes/node-cron-multietapa:
+# Desde imagenes/worker-sincronizacion-programada:
 #   docker build -t cron-ticker .
 #   docker run --rm cron-ticker
 

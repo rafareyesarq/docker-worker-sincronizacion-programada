@@ -1,4 +1,4 @@
-# node-cron-multietapa
+# worker-sincronizacion-programada
 
 > Un pipeline completo dentro del Dockerfile: instalar, probar, depurar dependencias y ejecutar, en 4 etapas.
 
@@ -9,7 +9,7 @@ Un proceso en Node.js que ejecuta una tarea programada (`syncDB`) cada 5 segundo
 Lo interesante es el Dockerfile: **la imagen no se construye si los tests fallan**, y la imagen final no incluye Jest ni ninguna otra dependencia de desarrollo.
 
 ```
-node-cron-multietapa/
+worker-sincronizacion-programada/
 ├── .dockerignore
 ├── Dockerfile
 ├── app.js                  # Programa la tarea
