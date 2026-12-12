@@ -2,6 +2,14 @@
 
 > Un pipeline completo dentro del Dockerfile: instalar, probar, depurar dependencias y ejecutar, en 4 etapas.
 
+## El problema de negocio
+
+Una empresa necesita sincronizar cada pocos segundos su base de datos con la de un sistema externo (inventario, pagos, CRM). El proceso corre en segundo plano, sin interfaz. Un error en esa sincronización no se ve de inmediato: aparece días después como datos inconsistentes, pedidos duplicados o reportes que no cuadran.
+
+**Lo que está en juego:** integridad de los datos del negocio, conciliaciones manuales costosas y confianza de los usuarios en la información.
+
+**La decisión de arquitectura:** **tratar los procesos en segundo plano como componentes de primera clase**: probados antes de existir como imagen, sin dependencias de desarrollo, con apagado ordenado para no dejar sincronizaciones a medias, y con la pregunta clave resuelta: *¿qué pasa si hay más de una réplica?*
+
 ## ¿Qué hace?
 
 Un proceso en Node.js que ejecuta una tarea programada (`syncDB`) cada 5 segundos con [node-cron](https://www.npmjs.com/package/node-cron). Simula un *worker* de sincronización: un proceso en segundo plano, sin interfaz web.
